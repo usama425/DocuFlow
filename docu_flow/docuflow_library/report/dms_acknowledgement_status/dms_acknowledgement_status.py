@@ -15,7 +15,7 @@ def execute(filters=None):
 		where.append("a.document = %(document)s")
 		params["document"] = filters.document
 	person = filters.group_by == "Person"
-	key = "a.user" if person else "a.document, a.version"
+	key = "a.user" if person else "a.document, d.title, a.version"
 	rows = frappe.db.sql(
 		f"""select {"a.user" if person else "a.document, d.title, a.version"},
 			count(*) as required,
