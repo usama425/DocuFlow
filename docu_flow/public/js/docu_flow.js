@@ -227,3 +227,22 @@ docu_flow.submit_for_approval = (frm) => {
 		d.show();
 	});
 };
+
+// "Send for Signature" on the forms chosen in DocuFlow Settings (quotations, orders, contracts, offer letters...)
+$(document).on("form-refresh", (e, frm) => {
+	const signable = ((frappe.boot && frappe.boot.docu_flow) || {}).signable || [];
+	if (!frm || !frm.doc || frm.is_new() || frm.doc.docstatus === 2 || !signable.includes(frm.doctype)) return;
+	frm.add_custom_button(
+		__("Send for Signature"),
+		() =>
+			docu_flow
+				.call("new_signature_request", { reference_doctype: frm.doctype, reference_name: frm.doc.name })
+				.then((name) => frappe.set_route("Form", "DMS Signature Request", name)),
+		__("DocuFlow")
+	);
+	frm.add_custom_button(
+		__("Signature Requests"),
+		() => frappe.set_route("List", "DMS Signature Request", { reference_doctype: frm.doctype, reference_name: frm.doc.name }),
+		__("DocuFlow")
+	);
+});

@@ -50,6 +50,39 @@ def sync_custom_fields():
 
 	wanted = {dt: f for dt, f in get_custom_fields().items() if frappe.db.exists("DocType", dt)}
 	create_custom_fields(wanted, ignore_validate=True, update=True)
+	add_default_signables()
+
+
+# doctype: (signer email field, signer name field)
+DEFAULT_SIGNERS = {
+	"Quotation": ("contact_email", "customer_name"),
+	"Sales Order": ("contact_email", "customer_name"),
+	"Purchase Order": ("contact_email", "supplier_name"),
+	"Contract": (None, "party_name"),
+}
+
+
+def add_default_signables():
+	"""Offer Send for Signature on quotations, orders and contracts, once, if nobody chose forms yet."""
+	settings = frappe.get_doc("DocuFlow Settings")
+	if settings.signable_doctypes or settings.flags.get("signables_done"):
+		return
+	for doctype, (email_field, name_field) in DEFAULT_SIGNERS.items():
+		if not frappe.db.exists("DocType", doctype):
+			continue
+		meta = frappe.get_meta(doctype)
+		settings.append(
+			"signable_doctypes",
+			{
+				"document_type": doctype,
+				"signer_email_field": email_field if email_field and meta.has_field(email_field) else None,
+				"signer_name_field": name_field if name_field and meta.has_field(name_field) else None,
+			},
+		)
+	if settings.signable_doctypes:
+		settings.flags.ignore_permissions = True
+		settings.flags.ignore_mandatory = True
+		settings.save()
 
 
 def has_status_field(doctype: str) -> bool:
