@@ -237,6 +237,9 @@ def _invite(request, signer, reminder: bool = False):
 	if reminder:
 		signer.last_reminder_on = getdate(today())
 		signer.reminder_count = cint(signer.reminder_count) + 1
+	if isinstance(frappe.flags.docu_flow_links, dict):
+		# the demo and the tests sign through the real links
+		frappe.flags.docu_flow_links[signer.email] = url
 	from docu_flow.utils.notify import signature_invitation
 
 	signature_invitation(request, signer, url, reminder=reminder)
