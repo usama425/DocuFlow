@@ -649,3 +649,12 @@ def inbox() -> dict:
 		"sent": sent,
 		"requested": requested,
 	}
+
+
+@frappe.whitelist(methods=["POST"])
+def load_demo() -> dict:
+	from docu_flow.utils.demo import run
+	from docu_flow.utils.roles import MANAGER
+
+	require(MANAGER)
+	return run()
