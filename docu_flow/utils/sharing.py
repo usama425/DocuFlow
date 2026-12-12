@@ -10,7 +10,7 @@ from docu_flow.utils import access
 from docu_flow.utils import calculations as calc
 from docu_flow.utils.files import read_file, watermark_pdf
 from docu_flow.utils.library import log_access, version_for_download
-from docu_flow.utils.settings import now, setting_int, today
+from docu_flow.utils.settings import keep_writes, now, setting_int, today
 
 
 def create_share(
@@ -64,6 +64,7 @@ def find(token: str):
 		return None
 	share = frappe.get_doc("DMS Share Link", name)
 	if share.status == "Active" and getdate(share.expires_on) < getdate(today()):
+		keep_writes()
 		share.db_set("status", "Expired")
 	return share
 
