@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DocuFlow">
+	<rect width="64" height="64" rx="14" fill="#4338ca"/>
+	<path d="M20 12h17l9 9v31a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#fff"/>
+	<path d="M37 12v9h9" fill="#c7d2fe"/>
+	<path d="M24 27h14M24 33h14" stroke="#a5b4fc" stroke-width="2.6" stroke-linecap="round"/>
+	<path d="M23 46c3-5 5-7 6.5-4.5S30 47 33 44s3-3 4.5-1.5 2.5 1.5 4.5 0" fill="none" stroke="#4338ca" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

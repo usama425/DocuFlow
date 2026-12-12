@@ -1,0 +1,10 @@
+/* DocuFlow website pages: signing, verification and shared links */
+.df-web { max-width: 860px; margin: 32px auto 64px; padding: 0 16px; }
+.df-card { background: var(--card-bg, #fff); border: 1px solid var(--border-color, #e5e7eb); border-radius: 12px; padding: 22px 24px; margin-bottom: 18px; }
+.df-card h1, .df-card h2 { margin-top: 0; }
+.df-muted { color: var(--text-muted, #6b7280); }
+.df-mono { font-family: monospace; font-size: 12px; word-break: break-all; }
+.df-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eef2ff; color: #3730a3; }
+.df-badge.ok { background: #dcfce7; color: #166534; }
+.df-badge.bad { background: #fee2e2; color: #991b1b; }
+.df-viewer { width: 100%; height: 70vh; border: 1px solid var(--border-color, #e5e7eb); border-radius: 8px; }
