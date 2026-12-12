@@ -1,0 +1,47 @@
+{
+ "app": "docu_flow",
+ "creation": "2026-12-12 14:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "docu_flow",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "house",
+   "link_to": "DocuFlow Library",
+   "title": "Library"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "circle-check",
+   "link_to": "DocuFlow Approvals",
+   "title": "Approvals"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "signature",
+   "link_to": "DocuFlow Signatures",
+   "title": "Signatures"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "settings",
+   "link_to": "DocuFlow Setup",
+   "title": "Setup"
+  }
+ ]
+}
