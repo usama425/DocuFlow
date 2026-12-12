@@ -28,8 +28,8 @@
    "options": "User",
    "in_list_view": 1,
    "columns": 3,
-   "depends_on": "eval:doc.applies_to==User",
-   "mandatory_depends_on": "eval:doc.applies_to==User"
+   "depends_on": "eval:doc.applies_to=='User'",
+   "mandatory_depends_on": "eval:doc.applies_to=='User'"
   },
   {
    "fieldname": "role",
@@ -38,8 +38,8 @@
    "options": "Role",
    "in_list_view": 1,
    "columns": 3,
-   "depends_on": "eval:doc.applies_to==Role",
-   "mandatory_depends_on": "eval:doc.applies_to==Role"
+   "depends_on": "eval:doc.applies_to=='Role'",
+   "mandatory_depends_on": "eval:doc.applies_to=='Role'"
   },
   {
    "fieldname": "access",
@@ -54,7 +54,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-12-12 14:00:00.000000",
+ "modified": "2026-12-12 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "DocuFlow Library",
  "name": "DMS Folder Access",

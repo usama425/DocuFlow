@@ -54,33 +54,33 @@
    "fieldname": "x_pct",
    "fieldtype": "Float",
    "label": "From Left (%)",
-   "depends_on": "eval:doc.position==Custom"
+   "depends_on": "eval:doc.position=='Custom'"
   },
   {
    "fieldname": "y_pct",
    "fieldtype": "Float",
    "label": "From Top (%)",
-   "depends_on": "eval:doc.position==Custom"
+   "depends_on": "eval:doc.position=='Custom'"
   },
   {
    "fieldname": "width_pct",
    "fieldtype": "Float",
    "label": "Width (%)",
    "default": "30",
-   "depends_on": "eval:doc.position==Custom"
+   "depends_on": "eval:doc.position=='Custom'"
   },
   {
    "fieldname": "height_pct",
    "fieldtype": "Float",
    "label": "Height (%)",
    "default": "8",
-   "depends_on": "eval:doc.position==Custom"
+   "depends_on": "eval:doc.position=='Custom'"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-12-12 14:00:00.000000",
+ "modified": "2026-12-12 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "DocuFlow Signatures",
  "name": "DMS Signature Field",
