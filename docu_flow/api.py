@@ -575,3 +575,77 @@ def verify_document(code: str, sha256: str | None = None) -> dict:
 def _mask(email: str) -> str:
 	local, _sep, domain = (email or "").partition("@")
 	return (local[:1] + "•" * max(1, len(local) - 1) + "@" + domain) if domain else "•••"
+
+
+# ------------------------------------------------------------------ inbox
+
+
+@frappe.whitelist()
+def inbox() -> dict:
+	"""Everything waiting for the current user: approvals, signatures, reading, reviews, check-outs."""
+	from docu_flow.utils.approvals import my_pending
+
+	require(*STAFF, "DocuFlow Auditor")
+	user = frappe.session.user
+	email = frappe.db.get_value("User", user, "email") or user
+	day = getdate(today())
+	signatures = frappe.db.sql(
+		"""select r.name, r.title, r.sender, r.expires_on, s.status as signer_status
+		from `tabDMS Signature Request` r
+		join `tabDMS Signer` s on s.parent = r.name and s.parenttype = 'DMS Signature Request'
+		where r.status in ('Sent', 'Partially Signed') and s.status in ('Sent', 'Viewed')
+			and (s.user = %s or s.email = %s)
+		order by r.sent_on""",
+		(user, email),
+		as_dict=True,
+	)
+	acknowledgements = frappe.db.sql(
+		"""select a.name, a.document, a.version, a.due_date, d.title
+		from `tabDMS Acknowledgement` a join `tabDMS Document` d on d.name = a.document
+		where a.user = %s and a.status = 'Pending' order by a.due_date""",
+		(user,),
+		as_dict=True,
+	)
+	warn = cint(setting("review_warning_days") or 30)
+	reviews = frappe.get_all(
+		"DMS Document",
+		filters={
+			"status": "Published",
+			"next_review_date": ("<=", frappe.utils.add_days(day, warn)),
+			"document_owner": user,
+		},
+		fields=["name", "title", "next_review_date"],
+		order_by="next_review_date asc",
+		ignore_permissions=True,
+	)
+	for r in reviews:
+		r.state = calc.review_state(r.next_review_date, day, warn)
+	checked_out = frappe.get_all(
+		"DMS Document",
+		filters={"checked_out_by": user},
+		fields=["name", "title", "checked_out_on"],
+		ignore_permissions=True,
+	)
+	sent = frappe.get_all(
+		"DMS Signature Request",
+		filters={"sender": user, "status": ("in", ("Sent", "Partially Signed"))},
+		fields=["name", "title", "status", "sent_on", "expires_on"],
+		order_by="sent_on desc",
+		ignore_permissions=True,
+	)
+	requested = frappe.get_all(
+		"DMS Approval Request",
+		filters={"requested_by": user, "status": "Pending"},
+		fields=["name", "title", "current_step", "requested_on"],
+		order_by="requested_on desc",
+		ignore_permissions=True,
+	)
+	return {
+		"approvals": my_pending(user),
+		"signatures": signatures,
+		"acknowledgements": acknowledgements,
+		"reviews": reviews,
+		"checked_out": checked_out,
+		"sent": sent,
+		"requested": requested,
+	}
