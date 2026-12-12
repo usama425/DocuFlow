@@ -1,0 +1,193 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:type_name",
+ "creation": "2026-12-12 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "type_name",
+  "abbreviation",
+  "cb_1",
+  "is_active",
+  "description",
+  "control_section",
+  "requires_approval",
+  "approval_route",
+  "default_confidentiality",
+  "cb_2",
+  "review_cycle_months",
+  "retention_policy",
+  "allowed_extensions",
+  "ack_section",
+  "require_acknowledgement",
+  "readers",
+  "metadata_section",
+  "fields"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "label": "Type Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "abbreviation",
+   "fieldtype": "Data",
+   "label": "Abbreviation",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Starts the document numbers, e.g. SOP gives SOP-0001."
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "control_section",
+   "fieldtype": "Section Break",
+   "label": "Document Control"
+  },
+  {
+   "fieldname": "requires_approval",
+   "fieldtype": "Check",
+   "label": "Requires Approval",
+   "default": "1",
+   "description": "New versions need an approval before they are published."
+  },
+  {
+   "fieldname": "approval_route",
+   "fieldtype": "Link",
+   "label": "Approval Route",
+   "options": "DMS Approval Route",
+   "depends_on": "eval:doc.requires_approval"
+  },
+  {
+   "fieldname": "default_confidentiality",
+   "fieldtype": "Select",
+   "label": "Default Confidentiality",
+   "options": "Public\nInternal\nConfidential\nRestricted",
+   "default": "Internal"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "review_cycle_months",
+   "fieldtype": "Int",
+   "label": "Review Every (months)",
+   "default": "12",
+   "description": "0 turns periodic reviews off."
+  },
+  {
+   "fieldname": "retention_policy",
+   "fieldtype": "Link",
+   "label": "Retention Policy",
+   "options": "DMS Retention Policy"
+  },
+  {
+   "fieldname": "allowed_extensions",
+   "fieldtype": "Data",
+   "label": "Allowed Extensions",
+   "description": "Comma separated, e.g. pdf, docx. Empty follows DocuFlow Settings."
+  },
+  {
+   "fieldname": "ack_section",
+   "fieldtype": "Section Break",
+   "label": "Read and Understood"
+  },
+  {
+   "fieldname": "require_acknowledgement",
+   "fieldtype": "Check",
+   "label": "Require Acknowledgement",
+   "description": "When a version is published, people with these roles confirm they have read it."
+  },
+  {
+   "fieldname": "readers",
+   "fieldtype": "Table",
+   "label": "Roles That Must Read",
+   "options": "DMS Document Type Reader",
+   "depends_on": "eval:doc.require_acknowledgement"
+  },
+  {
+   "fieldname": "metadata_section",
+   "fieldtype": "Section Break",
+   "label": "Index Fields"
+  },
+  {
+   "fieldname": "fields",
+   "fieldtype": "Table",
+   "label": "Fields",
+   "options": "DMS Document Type Field",
+   "description": "Extra index fields every document of this type fills in, such as Supplier, Contract Value or Expiry Date."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Setup",
+ "name": "DMS Document Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "DocuFlow Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "DocuFlow User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "DocuFlow Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

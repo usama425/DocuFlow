@@ -1,0 +1,279 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "brand_name",
+  "root_folder",
+  "cb_1",
+  "default_confidentiality",
+  "files_section",
+  "allowed_extensions",
+  "cb_2",
+  "max_file_size_mb",
+  "extract_text",
+  "approvals_tab",
+  "prevent_self_approval",
+  "require_password_for_approval",
+  "cb_3",
+  "approval_reminder_days",
+  "skip_weekends",
+  "reviews_section",
+  "review_warning_days",
+  "cb_4",
+  "acknowledgement_days",
+  "signatures_tab",
+  "signature_expiry_days",
+  "signature_reminder_days",
+  "require_email_otp",
+  "otp_validity_minutes",
+  "cb_5",
+  "consent_text",
+  "signed_copy_to_library",
+  "signable_section",
+  "signable_doctypes",
+  "sharing_tab",
+  "max_share_days",
+  "cb_6",
+  "watermark_downloads"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "reqd": 1,
+   "default": "DocuFlow",
+   "description": "Shown on the signing pages, emails and certificates."
+  },
+  {
+   "fieldname": "root_folder",
+   "fieldtype": "Link",
+   "label": "Top Folder",
+   "options": "DMS Folder"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_confidentiality",
+   "fieldtype": "Select",
+   "label": "Default Confidentiality",
+   "options": "Public\nInternal\nConfidential\nRestricted",
+   "default": "Internal"
+  },
+  {
+   "fieldname": "files_section",
+   "fieldtype": "Section Break",
+   "label": "Files"
+  },
+  {
+   "fieldname": "allowed_extensions",
+   "fieldtype": "Small Text",
+   "label": "Allowed Extensions",
+   "default": "pdf, docx, xlsx, pptx, odt, ods, txt, md, csv, png, jpg",
+   "description": "Comma separated. Empty allows every file type. Document types can narrow this down."
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_file_size_mb",
+   "fieldtype": "Int",
+   "label": "Largest File (MB)",
+   "default": "50"
+  },
+  {
+   "fieldname": "extract_text",
+   "fieldtype": "Check",
+   "label": "Index File Text for Search",
+   "default": "1",
+   "description": "Reads the text of PDF and Office files so the library search finds words inside them."
+  },
+  {
+   "fieldname": "approvals_tab",
+   "fieldtype": "Tab Break",
+   "label": "Approvals"
+  },
+  {
+   "fieldname": "prevent_self_approval",
+   "fieldtype": "Check",
+   "label": "Prevent Self Approval",
+   "default": "1",
+   "description": "The person who asked for approval or uploaded the version cannot approve it."
+  },
+  {
+   "fieldname": "require_password_for_approval",
+   "fieldtype": "Check",
+   "label": "Ask Every Approver for Their Password",
+   "description": "Approvals become electronic signatures: the approver confirms with their password and the meaning of the signature is recorded. Route steps can also ask for it one by one."
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approval_reminder_days",
+   "fieldtype": "Int",
+   "label": "Remind Approvers Every (days)",
+   "default": "2"
+  },
+  {
+   "fieldname": "skip_weekends",
+   "fieldtype": "Check",
+   "label": "Count Only Working Days for Due Dates",
+   "default": "1"
+  },
+  {
+   "fieldname": "reviews_section",
+   "fieldtype": "Section Break",
+   "label": "Reviews and Acknowledgements"
+  },
+  {
+   "fieldname": "review_warning_days",
+   "fieldtype": "Int",
+   "label": "Warn Owners before a Review Is Due (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "acknowledgement_days",
+   "fieldtype": "Int",
+   "label": "Days to Acknowledge a New Version",
+   "default": "7"
+  },
+  {
+   "fieldname": "signatures_tab",
+   "fieldtype": "Tab Break",
+   "label": "Signatures"
+  },
+  {
+   "fieldname": "signature_expiry_days",
+   "fieldtype": "Int",
+   "label": "Signature Requests Expire after (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "signature_reminder_days",
+   "fieldtype": "Int",
+   "label": "Remind Signers Every (days)",
+   "default": "3"
+  },
+  {
+   "fieldname": "require_email_otp",
+   "fieldtype": "Check",
+   "label": "Ask Signers for a Code Sent by Email",
+   "description": "A second factor: the signer opens the link and types a six-digit code from a separate email. Each request can turn this on too."
+  },
+  {
+   "fieldname": "otp_validity_minutes",
+   "fieldtype": "Int",
+   "label": "Codes Are Valid for (minutes)",
+   "default": "10"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consent_text",
+   "fieldtype": "Small Text",
+   "label": "Consent to Sign Electronically",
+   "default": "I agree to sign this document electronically. My electronic signature is the legal equivalent of my handwritten signature."
+  },
+  {
+   "fieldname": "signed_copy_to_library",
+   "fieldtype": "Check",
+   "label": "File Signed PDFs as a New Document Version",
+   "default": "1"
+  },
+  {
+   "fieldname": "signable_section",
+   "fieldtype": "Section Break",
+   "label": "Send for Signature from Other Forms"
+  },
+  {
+   "fieldname": "signable_doctypes",
+   "fieldtype": "Table",
+   "label": "Document Types",
+   "options": "DMS Signable DocType",
+   "description": "These forms get a Send for Signature button that sends their print format as a PDF. The signed copy is attached back to the record."
+  },
+  {
+   "fieldname": "sharing_tab",
+   "fieldtype": "Tab Break",
+   "label": "Sharing"
+  },
+  {
+   "fieldname": "max_share_days",
+   "fieldtype": "Int",
+   "label": "Share Links Last at Most (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "watermark_downloads",
+   "fieldtype": "Check",
+   "label": "Watermark PDF Downloads with the Reader",
+   "description": "Every PDF downloaded from the desk carries the name of the person and the time, faintly across each page."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Setup",
+ "name": "DocuFlow Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "DocuFlow Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "DocuFlow User",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "DocuFlow Auditor",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
