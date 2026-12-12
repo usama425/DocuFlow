@@ -1,0 +1,349 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "document_type",
+  "folder",
+  "cb_1",
+  "status",
+  "current_version",
+  "published_version",
+  "document_owner",
+  "cb_2",
+  "confidentiality",
+  "keywords",
+  "description",
+  "file_section",
+  "latest_version",
+  "file_type",
+  "cb_3",
+  "file_size",
+  "page_count",
+  "dates_section",
+  "effective_date",
+  "review_cycle_months",
+  "next_review_date",
+  "cb_4",
+  "obsolete_on",
+  "disposal_due",
+  "legal_hold",
+  "legal_hold_reason",
+  "checkout_section",
+  "checked_out_by",
+  "checked_out_on",
+  "cb_5",
+  "checkout_note",
+  "metadata_section",
+  "metadata",
+  "references_section",
+  "references",
+  "history_section",
+  "history_html",
+  "content_text"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "bold": 1,
+   "in_global_search": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DMS Document Type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "folder",
+   "fieldtype": "Link",
+   "label": "Folder",
+   "options": "DMS Folder",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIn Review\nApproved\nPublished\nObsolete\nArchived\nDisposed",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "current_version",
+   "fieldtype": "Data",
+   "label": "Latest Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_version",
+   "fieldtype": "Link",
+   "label": "Published Version",
+   "options": "DMS Document Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "document_owner",
+   "fieldtype": "Link",
+   "label": "Document Owner",
+   "options": "User",
+   "in_standard_filter": 1,
+   "description": "Accountable for the content and its reviews. Defaults to the person who created it."
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "confidentiality",
+   "fieldtype": "Select",
+   "label": "Confidentiality",
+   "options": "Public\nInternal\nConfidential\nRestricted",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "keywords",
+   "fieldtype": "Data",
+   "label": "Keywords",
+   "description": "Extra words to find the document by."
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "file_section",
+   "fieldtype": "Section Break",
+   "label": "Latest File"
+  },
+  {
+   "fieldname": "latest_version",
+   "fieldtype": "Link",
+   "label": "Latest Version",
+   "options": "DMS Document Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_type",
+   "fieldtype": "Data",
+   "label": "File Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "file_size",
+   "fieldtype": "Int",
+   "label": "File Size (bytes)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "page_count",
+   "fieldtype": "Int",
+   "label": "Page Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dates_section",
+   "fieldtype": "Section Break",
+   "label": "Life Cycle"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_cycle_months",
+   "fieldtype": "Int",
+   "label": "Review Every (months)"
+  },
+  {
+   "fieldname": "next_review_date",
+   "fieldtype": "Date",
+   "label": "Next Review Date",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "obsolete_on",
+   "fieldtype": "Date",
+   "label": "Obsolete On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disposal_due",
+   "fieldtype": "Date",
+   "label": "Disposal Due",
+   "read_only": 1
+  },
+  {
+   "fieldname": "legal_hold",
+   "fieldtype": "Check",
+   "label": "Legal Hold",
+   "description": "Blocks archiving, disposal and deletion until it is lifted."
+  },
+  {
+   "fieldname": "legal_hold_reason",
+   "fieldtype": "Small Text",
+   "label": "Legal Hold Reason",
+   "depends_on": "eval:doc.legal_hold",
+   "mandatory_depends_on": "eval:doc.legal_hold"
+  },
+  {
+   "fieldname": "checkout_section",
+   "fieldtype": "Section Break",
+   "label": "Check-out",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "checked_out_by",
+   "fieldtype": "Link",
+   "label": "Checked Out By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_out_on",
+   "fieldtype": "Datetime",
+   "label": "Checked Out On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checkout_note",
+   "fieldtype": "Data",
+   "label": "Checkout Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "metadata_section",
+   "fieldtype": "Section Break",
+   "label": "Index Fields"
+  },
+  {
+   "fieldname": "metadata",
+   "fieldtype": "Table",
+   "label": "Fields",
+   "options": "DMS Document Metadata"
+  },
+  {
+   "fieldname": "references_section",
+   "fieldtype": "Section Break",
+   "label": "Linked Records",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "references",
+   "fieldtype": "Table",
+   "label": "Linked Records",
+   "options": "DMS Document Reference"
+  },
+  {
+   "fieldname": "history_section",
+   "fieldtype": "Section Break",
+   "label": "History"
+  },
+  {
+   "fieldname": "history_html",
+   "fieldtype": "HTML",
+   "label": "History Html"
+  },
+  {
+   "fieldname": "content_text",
+   "fieldtype": "Long Text",
+   "label": "Indexed Text",
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Library",
+ "name": "DMS Document",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "DocuFlow Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "DocuFlow User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "DocuFlow Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "title,document_type,status",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

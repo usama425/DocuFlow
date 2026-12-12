@@ -51,3 +51,111 @@ docu_flow.size = (bytes) => {
 docu_flow.when = (value) => (value ? frappe.datetime.str_to_user(value) : "—");
 
 docu_flow.copy = (text) => frappe.utils.copy_to_clipboard(text);
+
+docu_flow.file_url = (document, version, inline) => {
+	const args = { document, inline: inline ? 1 : 0 };
+	if (version) args.version = version;
+	return `/api/method/docu_flow.api.download?${new URLSearchParams(args).toString()}`;
+};
+
+docu_flow.open_file = (document, version) => window.open(docu_flow.file_url(document, version, true), "_blank");
+
+docu_flow.download_file = (document, version) => {
+	window.location.href = docu_flow.file_url(document, version, false);
+};
+
+docu_flow.upload_version = (frm) => {
+	const d = new frappe.ui.Dialog({
+		title: __("Upload a New Version of {0}", [frm.doc.name]),
+		fields: [
+			{ fieldname: "file", fieldtype: "Attach", label: __("File"), reqd: 1 },
+			{
+				fieldname: "change_type",
+				fieldtype: "Select",
+				label: __("Change"),
+				options: [
+					{ value: "Minor", label: __("Minor (1.0 → 1.1)") },
+					{ value: "Major", label: __("Major (1.1 → 2.0)") },
+				],
+				default: "Minor",
+			},
+			{ fieldname: "change_summary", fieldtype: "Small Text", label: __("What Changed"), reqd: 1 },
+			{
+				fieldname: "effective_from",
+				fieldtype: "Date",
+				label: __("Effective From"),
+				description: __("Empty: published as soon as it is approved."),
+			},
+		],
+		primary_action_label: __("Upload"),
+		primary_action(v) {
+			d.disable_primary_action();
+			docu_flow
+				.call("add_version", {
+					document: frm.doc.name,
+					file_url: v.file,
+					change_summary: v.change_summary,
+					major: v.change_type === "Major" ? 1 : 0,
+					effective_from: v.effective_from || null,
+				})
+				.then((name) => {
+					d.hide();
+					frappe.show_alert({ message: __("Uploaded {0}", [name]), indicator: "green" });
+					frm.reload_doc();
+				})
+				.finally(() => d.enable_primary_action());
+		},
+	});
+	d.show();
+};
+
+docu_flow.check_out = (frm) => {
+	frappe.prompt(
+		{ fieldname: "note", fieldtype: "Data", label: __("Why (optional)") },
+		(v) =>
+			docu_flow.call("check_out", { document: frm.doc.name, note: v.note }).then(() => {
+				frm.reload_doc();
+				docu_flow.download_file(frm.doc.name);
+			}),
+		__("Check out to edit"),
+		__("Check Out and Download")
+	);
+};
+
+docu_flow.share_dialog = (frm) => {
+	const d = new frappe.ui.Dialog({
+		title: __("Share {0}", [frm.doc.name]),
+		fields: [
+			{ fieldname: "recipient_email", fieldtype: "Data", options: "Email", label: __("Recipient Email") },
+			{
+				fieldname: "send_email",
+				fieldtype: "Check",
+				label: __("Email the Link"),
+				default: 1,
+				depends_on: "eval:doc.recipient_email",
+			},
+			{ fieldname: "expires_on", fieldtype: "Date", label: __("Expires On"), reqd: 1, default: frappe.datetime.add_days(frappe.datetime.get_today(), 7) },
+			{ fieldname: "cb", fieldtype: "Column Break" },
+			{ fieldname: "password", fieldtype: "Password", label: __("Password (optional)") },
+			{ fieldname: "max_downloads", fieldtype: "Int", label: __("Allowed Downloads"), description: __("0 means no limit.") },
+			{ fieldname: "watermark", fieldtype: "Check", label: __("Watermark PDFs"), default: 1 },
+			{ fieldname: "sb", fieldtype: "Section Break" },
+			{ fieldname: "message", fieldtype: "Small Text", label: __("Message") },
+		],
+		primary_action_label: __("Create Link"),
+		primary_action(v) {
+			docu_flow.call("create_share", { document: frm.doc.name, ...v }).then((r) => {
+				d.hide();
+				const box = frappe.msgprint({
+					title: __("Share link created"),
+					indicator: "green",
+					message: `<p>${__("Copy the link now: it is shown only once.")}</p>
+						<p class="df-mono">${docu_flow.e(r.url)}</p>
+						<button class="btn btn-sm btn-primary df-copy">${__("Copy Link")}</button>`,
+				});
+				box.$wrapper.find(".df-copy").on("click", () => docu_flow.copy(r.url));
+			});
+		},
+	});
+	d.show();
+};
