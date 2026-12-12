@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "step_no",
+  "user",
+  "decision",
+  "comment",
+  "action_time",
+  "on_behalf_of",
+  "signature_meaning",
+  "password_verified",
+  "ip_address"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_no",
+   "fieldtype": "Int",
+   "label": "Step",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "label": "Decision",
+   "options": "Approve\nReject\nRequest Changes",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "comment",
+   "fieldtype": "Small Text",
+   "label": "Comment",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "action_time",
+   "fieldtype": "Datetime",
+   "label": "Action Time",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "on_behalf_of",
+   "fieldtype": "Link",
+   "label": "On Behalf Of",
+   "options": "User"
+  },
+  {
+   "fieldname": "signature_meaning",
+   "fieldtype": "Data",
+   "label": "Signature Meaning"
+  },
+  {
+   "fieldname": "password_verified",
+   "fieldtype": "Check",
+   "label": "Password Confirmed"
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "IP Address"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Approvals",
+ "name": "DMS Approval Action",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

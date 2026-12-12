@@ -293,3 +293,57 @@ def check_share(token: str, password: str | None = None) -> dict:
 	if not sharing.check_password(share, password):
 		return {"ok": False, "message": _("The password is not right.")}
 	return {"ok": True}
+
+
+# ------------------------------------------------------------------ approvals
+
+
+@frappe.whitelist()
+def start_approval(
+	document: str, version: str | None = None, route: str | None = None, note: str = ""
+) -> str:
+	from docu_flow.utils.approvals import start
+
+	return start(document, version, route, note).name
+
+
+@frappe.whitelist(methods=["POST"])
+def decide(request: str, decision: str, comment: str = "", password: str | None = None) -> str:
+	from docu_flow.utils.approvals import decide as run
+
+	return run(request, decision, comment, password).status
+
+
+@frappe.whitelist()
+def cancel_approval(request: str, reason: str = ""):
+	from docu_flow.utils.approvals import cancel
+
+	cancel(request, reason)
+
+
+@frappe.whitelist()
+def approval_context(request: str) -> dict:
+	from docu_flow.utils import approvals
+
+	doc = frappe.get_doc("DMS Approval Request", request)
+	doc.check_permission("read")
+	step = approvals.active_step(doc)
+	user = frappe.session.user
+	out = {
+		"can_decide": False,
+		"can_cancel": doc.status == "Pending" and (user == doc.requested_by or access.is_manager()),
+	}
+	if doc.status != "Pending" or not step:
+		return out
+	approver = approvals.acting_for(approvals.approvers_of(step), user)
+	decided = any(a.step_no == step.step_no and (a.on_behalf_of or a.user) == approver for a in doc.actions)
+	out.update(
+		{
+			"can_decide": bool(approver) and not decided,
+			"on_behalf_of": approver if approver and approver != user else None,
+			"needs_password": approvals.needs_password(step),
+			"meaning": step.signature_meaning,
+			"step": step.step_name,
+		}
+	)
+	return out

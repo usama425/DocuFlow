@@ -159,3 +159,71 @@ docu_flow.share_dialog = (frm) => {
 	});
 	d.show();
 };
+
+// Approve / reject / request changes, with the password as an electronic signature when the step asks for it
+docu_flow.decide = (request, decision, ctx, done) => {
+	const fields = [
+		{
+			fieldname: "comment",
+			fieldtype: "Small Text",
+			label: decision === "Approve" ? __("Comment (optional)") : __("What needs to change"),
+			reqd: decision === "Approve" ? 0 : 1,
+		},
+	];
+	if (ctx.needs_password) {
+		fields.push(
+			{
+				fieldname: "meaning",
+				fieldtype: "HTML",
+				options: `<p class="df-muted">${__("By entering your password you sign this decision electronically. Meaning of signature: <b>{0}</b>.", [docu_flow.e(__(ctx.meaning || "Approved"))])}</p>`,
+			},
+			{ fieldname: "password", fieldtype: "Password", label: __("Your Password"), reqd: 1 }
+		);
+	}
+	const d = new frappe.ui.Dialog({
+		title: __(decision),
+		fields,
+		primary_action_label: __(decision),
+		primary_action(v) {
+			d.disable_primary_action();
+			docu_flow
+				.call("decide", { request, decision, comment: v.comment || "", password: v.password || null })
+				.then(() => {
+					d.hide();
+					frappe.show_alert({ message: __("Decision recorded"), indicator: "green" });
+					done && done();
+				})
+				.finally(() => d.enable_primary_action());
+		},
+	});
+	d.show();
+};
+
+docu_flow.submit_for_approval = (frm) => {
+	frappe.db.get_value("DMS Document Type", frm.doc.document_type, "approval_route").then((r) => {
+		const d = new frappe.ui.Dialog({
+			title: __("Submit {0} for Approval", [frm.doc.name]),
+			fields: [
+				{
+					fieldname: "route",
+					fieldtype: "Link",
+					options: "DMS Approval Route",
+					label: __("Approval Route"),
+					reqd: 1,
+					default: (r.message || {}).approval_route,
+					get_query: () => ({ filters: { is_active: 1 } }),
+				},
+				{ fieldname: "note", fieldtype: "Small Text", label: __("Message to Approvers") },
+			],
+			primary_action_label: __("Submit"),
+			primary_action(v) {
+				docu_flow.call("start_approval", { document: frm.doc.name, route: v.route, note: v.note }).then((name) => {
+					d.hide();
+					frappe.show_alert({ message: __("Approval {0} started", [name]), indicator: "green" });
+					frm.reload_doc();
+				});
+			},
+		});
+		d.show();
+	});
+};
