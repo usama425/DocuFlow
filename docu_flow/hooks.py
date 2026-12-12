@@ -64,3 +64,9 @@ website_route_rules = [
 	{"from_route": "/shared/<token>", "to_route": "shared"},
 	{"from_route": "/sign/<token>", "to_route": "sign"},
 ]
+
+scheduler_events = {
+	# publish scheduled versions, remind and escalate approvals, expire and remind envelopes,
+	# read and review reminders, share link expiry and retention
+	"daily": ["docu_flow.tasks.daily"],
+}
