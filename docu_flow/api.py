@@ -347,3 +347,231 @@ def approval_context(request: str) -> dict:
 		}
 	)
 	return out
+
+
+# ------------------------------------------------------------------ signatures (desk)
+
+
+@frappe.whitelist()
+def new_signature_request(
+	document: str | None = None,
+	version: str | None = None,
+	reference_doctype: str | None = None,
+	reference_name: str | None = None,
+	print_format: str | None = None,
+) -> str:
+	from docu_flow.utils import signing
+
+	require(*STAFF)
+	if document:
+		return signing.new_from_document(document, version)
+	if reference_doctype and reference_name:
+		return signing.new_from_record(reference_doctype, reference_name, print_format)
+	frappe.throw(_("Choose a document or a record to sign."))
+
+
+@frappe.whitelist()
+def send_signature_request(name: str) -> str:
+	from docu_flow.utils.signing import send
+
+	return send(name).status
+
+
+@frappe.whitelist()
+def void_signature_request(name: str, reason: str):
+	from docu_flow.utils.signing import void
+
+	void(name, reason)
+
+
+@frappe.whitelist()
+def remind_signers(name: str) -> list:
+	from docu_flow.utils.signing import remind
+
+	return remind(name)
+
+
+@frappe.whitelist()
+def desk_signing_link(name: str) -> str:
+	from docu_flow.utils.signing import desk_link
+
+	return desk_link(name)
+
+
+@frappe.whitelist()
+def signature_audit(name: str) -> dict:
+	from docu_flow.utils.signing import chain_status, events_of
+
+	request = frappe.get_doc("DMS Signature Request", name)
+	request.check_permission("read")
+	ok, bad = chain_status(name)
+	return {"events": events_of(name), "chain_ok": ok, "broken_at": bad}
+
+
+@frappe.whitelist()
+def download_signed(name: str, inline: int = 0):
+	from docu_flow.utils.files import file_name_of, read_file
+
+	request = frappe.get_doc("DMS Signature Request", name)
+	request.check_permission("read")
+	if not request.signed_file:
+		frappe.throw(_("This request is not complete yet."))
+	_send_file(file_name_of(request.signed_file), read_file(request.signed_file), inline=bool(cint(inline)))
+
+
+# ------------------------------------------------------------------ signatures (website)
+
+
+def _signing(token: str):
+	from docu_flow.utils import signing
+
+	request, signer = signing.find(token)
+	if not request:
+		frappe.throw(_("This signing link is not valid."), frappe.PermissionError)
+	return signing, request, signer
+
+
+@frappe.whitelist(allow_guest=True)
+@rate_limit(limit=60, seconds=60 * 10)
+def signing_file(token: str):
+	"""The PDF to sign, for the signing page (never the signed copy, never another file)."""
+	from docu_flow.utils.files import file_name_of, read_file
+
+	signing, request, signer = _signing(token)
+	if signing.problem(request, signer) and signer.status != "Signed":
+		frappe.throw(signing.problem(request, signer), frappe.PermissionError)
+	signing.record_view(request, signer)
+	if request.document:
+		from docu_flow.utils.library import log_access
+
+		log_access(
+			request.document,
+			request.version,
+			"Signing Download",
+			via=f"{request.name} ({signer.email})",
+			user="Guest",
+		)
+	_send_file(file_name_of(request.source_file), read_file(request.source_file), inline=True)
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=5, seconds=60 * 10)
+def signing_send_code(token: str):
+	from docu_flow.utils.signing import send_code
+
+	send_code(token)
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=20, seconds=60 * 10)
+def signing_verify_code(token: str, code: str) -> dict:
+	from docu_flow.utils.signing import verify_code
+
+	result = verify_code(token, code)
+	messages = {
+		"ok": _("Thank you, the code is right."),
+		"wrong": _("That code is not right. Check the latest email and try again."),
+		"expired": _("The code has expired. Send a new one."),
+		"locked": _("Too many wrong codes. Send a new one."),
+		"missing": _("Send yourself a code first."),
+	}
+	return {"ok": result == "ok", "message": messages[result]}
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=10, seconds=60 * 10)
+def signing_sign(
+	token: str,
+	signature_type: str,
+	strokes=None,
+	typed_name: str | None = None,
+	consent: int = 0,
+	save: int = 0,
+) -> dict:
+	from docu_flow.utils.signing import sign
+
+	result = sign(token, signature_type, strokes, typed_name, cint(consent))
+	if cint(save) and frappe.session.user != "Guest":
+		_save_my_signature(signature_type, strokes, typed_name)
+	return result
+
+
+def _save_my_signature(signature_type: str, strokes, typed_name: str | None):
+	user = frappe.session.user
+	name = frappe.db.exists("DMS Saved Signature", user)
+	doc = frappe.get_doc("DMS Saved Signature", name) if name else frappe.new_doc("DMS Saved Signature")
+	doc.update(
+		{
+			"user": user,
+			"signature_type": signature_type,
+			"signature_data": strokes if signature_type == "Drawn" else None,
+			"typed_name": typed_name if signature_type == "Typed" else None,
+		}
+	)
+	doc.flags.ignore_permissions = True
+	doc.save()
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=10, seconds=60 * 10)
+def signing_decline(token: str, reason: str):
+	from docu_flow.utils.signing import decline
+
+	decline(token, reason)
+
+
+@frappe.whitelist(allow_guest=True)
+@rate_limit(limit=30, seconds=60 * 10)
+def verify_document(code: str, sha256: str | None = None) -> dict:
+	"""Check a verification code and, optionally, the SHA-256 of a file (hashed in the browser)."""
+	from docu_flow.utils.signing import chain_status
+
+	if not calc.valid_code(code):
+		return {
+			"found": False,
+			"message": _("This is not a valid verification code. Check for typing mistakes."),
+		}
+	pretty = calc.pretty_code(code)
+	request = frappe.db.get_value(
+		"DMS Signature Request",
+		{"verification_code": pretty},
+		["name", "title", "status", "completed_on", "signed_hash", "source_hash", "page_count", "sent_on"],
+		as_dict=True,
+	)
+	if not request:
+		return {"found": False, "message": _("No signed document has this code.")}
+	signers = frappe.get_all(
+		"DMS Signer",
+		filters={"parent": request.name, "parenttype": "DMS Signature Request", "role": ("!=", "CC")},
+		fields=["signer_name", "email", "status", "signed_at"],
+		order_by="signing_order asc, idx asc",
+	)
+	ok, _bad = chain_status(request.name)
+	out = {
+		"found": True,
+		"title": request.title,
+		"status": request.status,
+		"completed_on": request.completed_on,
+		"sent_on": request.sent_on,
+		"pages": request.page_count,
+		"chain_ok": ok,
+		"signers": [
+			{"name": s.signer_name, "email": _mask(s.email), "status": s.status, "signed_at": s.signed_at}
+			for s in signers
+		],
+	}
+	if sha256:
+		digest = (sha256 or "").strip().lower()
+		out["match"] = (
+			"signed"
+			if digest == request.signed_hash
+			else "original"
+			if digest == request.source_hash
+			else "none"
+		)
+	return out
+
+
+def _mask(email: str) -> str:
+	local, _sep, domain = (email or "").partition("@")
+	return (local[:1] + "•" * max(1, len(local) - 1) + "@" + domain) if domain else "•••"
