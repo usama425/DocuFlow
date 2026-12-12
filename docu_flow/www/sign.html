@@ -1,0 +1,207 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="df-web">
+	{% if problem %}
+	<div class="df-card">
+		<h1>{{ _("Signing") }}</h1>
+		<p class="lead">{{ problem }}</p>
+	</div>
+	{% else %}
+	<div class="df-card">
+		<span class="df-badge">{{ _(envelope.role) }}</span>
+		<h1 style="margin-top: 10px;">{{ envelope.title|e }}</h1>
+		<p class="df-muted">{{ _("{0} asks {1} to sign.").format(envelope.sender|e, envelope.signer|e) }}
+			{% if envelope.expires_on %}{{ _("Open until {0}.").format(frappe.utils.formatdate(envelope.expires_on)) }}{% else %}{{ "" }}{% endif %}</p>
+		{% if envelope.message %}<blockquote>{{ envelope.message|e }}</blockquote>{% else %}{{ "" }}{% endif %}
+		{% if envelope.others %}
+		<p class="df-muted" style="font-size: 13px;">{{ _("Also signing:") }}
+			{% for o in envelope.others %}{{ o.name|e }} ({{ _(o.status) }}){% if not loop.last %}, {% else %}{{ "" }}{% endif %}{% endfor %}</p>
+		{% else %}{{ "" }}{% endif %}
+		<iframe class="df-viewer" src="/api/method/docu_flow.api.signing_file?token={{ token|urlencode }}" title="{{ _('Document') }}"></iframe>
+		<p class="df-muted" style="font-size: 12px; margin-top: 6px;">
+			{{ _("Read the whole document ({0} pages) before you sign.").format(envelope.pages or "?") }}
+			<a href="/api/method/docu_flow.api.signing_file?token={{ token|urlencode }}" target="_blank" rel="noopener">{{ _("Open in a new tab") }}</a>
+		</p>
+	</div>
+
+	{% if needs_code %}
+	<div class="df-card df-code-card">
+		<h2>{{ _("Confirm it is you") }}</h2>
+		<p>{{ _("We will email a six-digit code to {0}.").format(envelope.email|e) }}</p>
+		<button class="btn btn-default df-send-code" type="button">{{ _("Email me a code") }}</button>
+		<div class="df-code-entry" style="display: none; margin-top: 14px; max-width: 280px;">
+			<input class="form-control df-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+			<button class="btn btn-primary df-verify" type="button" style="margin-top: 8px;">{{ _("Confirm code") }}</button>
+		</div>
+		<p class="df-code-message df-muted" style="margin-top: 10px;"></p>
+	</div>
+	{% else %}{{ "" }}{% endif %}
+
+	<div class="df-card df-sign-card" {% if needs_code %}style="opacity: .45; pointer-events: none;"{% else %}{{ "" }}{% endif %}>
+		<h2>{{ _("Your signature") }}</h2>
+		<div class="btn-group" role="group" style="margin-bottom: 12px;">
+			<button type="button" class="btn btn-default df-mode active" data-mode="Drawn">{{ _("Draw") }}</button>
+			<button type="button" class="btn btn-default df-mode" data-mode="Typed">{{ _("Type") }}</button>
+		</div>
+		<div class="df-draw">
+			<canvas class="df-pad" width="900" height="300" style="width: 100%; max-width: 600px; aspect-ratio: 3 / 1; border: 1px dashed #a5b4fc; border-radius: 8px; touch-action: none; background: #fafaff; display: block;"></canvas>
+			<button type="button" class="btn btn-xs btn-default df-clear" style="margin-top: 6px;">{{ _("Clear") }}</button>
+			{% if saved and saved.type == "Drawn" %}<button type="button" class="btn btn-xs btn-default df-use-saved" style="margin-top: 6px;">{{ _("Use my saved signature") }}</button>{% else %}{{ "" }}{% endif %}
+		</div>
+		<div class="df-type" style="display: none; max-width: 600px;">
+			<input class="form-control df-typed" maxlength="80" value="{{ (saved.typed if saved and saved.typed else envelope.signer)|e }}">
+			<div class="df-typed-preview" style="font: italic 40px Georgia, 'Times New Roman', serif; color: #1e2a78; padding: 12px 4px; border-bottom: 1px solid #c7d2fe; min-height: 70px;"></div>
+		</div>
+		<div class="checkbox" style="margin-top: 16px;">
+			<label><input type="checkbox" class="df-consent"> {{ consent_text|e }}</label>
+		</div>
+		{% if logged_in %}<div class="checkbox"><label><input type="checkbox" class="df-save"> {{ _("Save this signature for next time") }}</label></div>{% else %}{{ "" }}{% endif %}
+		<p class="df-sign-error text-danger" style="display: none;"></p>
+		<button class="btn btn-primary btn-lg df-sign" type="button">{{ _("Sign") }}</button>
+		<button class="btn btn-link df-decline" type="button" style="color: #b91c1c;">{{ _("Decline to sign") }}</button>
+		{% if envelope.fields %}<p class="df-muted" style="font-size: 12px; margin-top: 10px;">{{ _("Your signature will be placed in {0} spot(s) in the document and on the certificate page.").format(envelope.fields) }}</p>{% else %}{{ "" }}{% endif %}
+	</div>
+
+	<div class="df-card df-done" style="display: none;">
+		<h2>{{ _("Thank you") }}</h2>
+		<p class="df-done-text"></p>
+	</div>
+
+	<script>
+	frappe.ready(function () {
+		const token = {{ token | tojson }};
+		const saved = {{ saved | tojson }};
+		const $ = (s) => document.querySelector(s);
+		const call = (method, args, done) =>
+			frappe.call({ method: "docu_flow.api." + method, type: "POST", freeze: true, args: Object.assign({ token }, args), callback: (r) => done && done(r.message) });
+
+		// ---- second factor
+		const codeCard = $(".df-code-card");
+		if (codeCard) {
+			const msg = $(".df-code-message");
+			$(".df-send-code").addEventListener("click", () =>
+				call("signing_send_code", {}, () => {
+					$(".df-code-entry").style.display = "";
+					msg.textContent = {{ _("Code sent. It may take a minute to arrive.") | tojson }};
+				})
+			);
+			$(".df-verify").addEventListener("click", () =>
+				call("signing_verify_code", { code: $(".df-code").value.trim() }, (r) => {
+					msg.textContent = r.message;
+					if (r.ok) {
+						codeCard.style.display = "none";
+						const card = $(".df-sign-card");
+						card.style.opacity = 1;
+						card.style.pointerEvents = "auto";
+					}
+				})
+			);
+		}
+
+		// ---- signature pad: points are stored from 0 to 1 so any screen size gives the same signature
+		const canvas = $(".df-pad");
+		const ctx = canvas.getContext("2d");
+		let strokes = [];
+		let current = null;
+		let mode = "Drawn";
+		const redraw = () => {
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			ctx.lineWidth = 4;
+			ctx.lineCap = "round";
+			ctx.lineJoin = "round";
+			ctx.strokeStyle = "#1e2a78";
+			strokes.forEach((s) => {
+				ctx.beginPath();
+				s.forEach(([x, y], i) => (i ? ctx.lineTo(x * canvas.width, y * canvas.height) : ctx.moveTo(x * canvas.width, y * canvas.height)));
+				if (s.length === 1) ctx.lineTo(s[0][0] * canvas.width + 1, s[0][1] * canvas.height);
+				ctx.stroke();
+			});
+		};
+		const point = (e) => {
+			const r = canvas.getBoundingClientRect();
+			return [Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1)];
+		};
+		canvas.addEventListener("pointerdown", (e) => {
+			canvas.setPointerCapture(e.pointerId);
+			current = [point(e)];
+			strokes.push(current);
+			redraw();
+		});
+		canvas.addEventListener("pointermove", (e) => {
+			if (!current) return;
+			current.push(point(e));
+			redraw();
+		});
+		["pointerup", "pointercancel", "pointerleave"].forEach((ev) => canvas.addEventListener(ev, () => (current = null)));
+		$(".df-clear").addEventListener("click", () => {
+			strokes = [];
+			redraw();
+		});
+		const useSaved = $(".df-use-saved");
+		if (useSaved) useSaved.addEventListener("click", () => {
+			strokes = saved.strokes || [];
+			redraw();
+		});
+
+		// ---- typed signature
+		const typed = $(".df-typed");
+		const preview = $(".df-typed-preview");
+		const showTyped = () => (preview.textContent = typed.value);
+		typed.addEventListener("input", showTyped);
+		showTyped();
+		document.querySelectorAll(".df-mode").forEach((b) =>
+			b.addEventListener("click", () => {
+				mode = b.dataset.mode;
+				document.querySelectorAll(".df-mode").forEach((x) => x.classList.toggle("active", x === b));
+				$(".df-draw").style.display = mode === "Drawn" ? "" : "none";
+				$(".df-type").style.display = mode === "Typed" ? "" : "none";
+			})
+		);
+
+		// ---- sign / decline
+		const error = $(".df-sign-error");
+		const fail = (text) => {
+			error.textContent = text;
+			error.style.display = "";
+		};
+		const finish = (text) => {
+			$(".df-sign-card").style.display = "none";
+			$(".df-done").style.display = "";
+			$(".df-done-text").textContent = text;
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		};
+		$(".df-sign").addEventListener("click", () => {
+			error.style.display = "none";
+			if (!$(".df-consent").checked) return fail({{ _("Tick the box to agree to sign electronically.") | tojson }});
+			if (mode === "Drawn" && !strokes.length) return fail({{ _("Draw your signature in the box.") | tojson }});
+			const save = $(".df-save");
+			call(
+				"signing_sign",
+				{
+					signature_type: mode,
+					strokes: mode === "Drawn" ? JSON.stringify(strokes) : null,
+					typed_name: mode === "Typed" ? typed.value : null,
+					consent: 1,
+					save: save && save.checked ? 1 : 0,
+				},
+				(r) =>
+					finish(
+						r.status === "Completed"
+							? {{ _("Everyone has signed. The completed document is on its way to your inbox.") | tojson }}
+							: {{ _("Your signature is recorded. You will receive the completed document by email when everyone has signed.") | tojson }}
+					)
+			);
+		});
+		$(".df-decline").addEventListener("click", () => {
+			const reason = window.prompt({{ _("Why do you decline to sign? The sender will see this.") | tojson }});
+			if (!reason) return;
+			call("signing_decline", { reason }, () => finish({{ _("You declined to sign. The sender has been told.") | tojson }}));
+		});
+	});
+	</script>
+	{% endif %}
+</div>
+{% endblock %}
