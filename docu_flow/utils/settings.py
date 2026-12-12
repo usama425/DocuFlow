@@ -66,6 +66,12 @@ def user_agent() -> str:
 	return (request.headers.get("User-Agent") or "")[:240]
 
 
+def keep_writes():
+	"""Frappe rolls back GET requests; logging a view or expiring a link must still be saved."""
+	if getattr(frappe.local, "request", None):
+		frappe.local.flags.commit = True
+
+
 def _cache() -> dict:
 	if not hasattr(frappe.local, "docu_flow_cache"):
 		frappe.local.docu_flow_cache = {}

@@ -7,7 +7,7 @@ from frappe.utils import cint, getdate
 from docu_flow.utils import access
 from docu_flow.utils import calculations as calc
 from docu_flow.utils.files import file_name_of, pdf_page_count, read_file, watermark_pdf
-from docu_flow.utils.settings import get_settings, now, request_ip, setting_int, today
+from docu_flow.utils.settings import get_settings, keep_writes, now, request_ip, setting_int, today
 from docu_flow.utils.textract import extract_text
 
 LIVE = ("Published", "Approved")
@@ -322,6 +322,7 @@ def mark_disposals() -> list[str]:
 def log_access(
 	document: str, version: str | None, action: str, via: str | None = None, user: str | None = None
 ):
+	keep_writes()
 	frappe.get_doc(
 		{
 			"doctype": "DMS Access Log",

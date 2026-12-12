@@ -33,7 +33,7 @@ class DMSDocument(Document):
 			self.confidentiality = (dtype and dtype.default_confidentiality) or setting(
 				"default_confidentiality", "Internal"
 			)
-		if self.review_cycle_months in (None, "") or (dtype and not self.review_cycle_months):
+		if not self.review_cycle_months:
 			self.review_cycle_months = cint(dtype and dtype.review_cycle_months)
 		self.status = "Draft"
 		for field in (
@@ -124,8 +124,9 @@ class DMSDocument(Document):
 				row.value = "1" if value.lower() in ("1", "yes", "true", "y") else "0"
 
 	def is_new_without_values(self) -> bool:
-		# documents made from an upload get their index values on the form afterwards
-		return bool(self.flags.from_upload)
+		# documents made from an upload get their index values on the form afterwards,
+		# and new versions or status changes do not wait for them
+		return bool(self.flags.from_upload or self.flags.from_library)
 
 	def on_update(self):
 		access.clear_access_cache()
