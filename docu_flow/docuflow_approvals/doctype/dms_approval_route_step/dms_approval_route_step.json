@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "step_name",
+  "approver_type",
+  "user",
+  "role",
+  "mode",
+  "min_approvals",
+  "due_days",
+  "escalate_to",
+  "require_password",
+  "signature_meaning"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_name",
+   "fieldtype": "Data",
+   "label": "Step Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "approver_type",
+   "fieldtype": "Select",
+   "label": "Approver Type",
+   "options": "User\nRole\nDocument Owner\nFolder Owner",
+   "default": "User",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.approver_type==User",
+   "mandatory_depends_on": "eval:doc.approver_type==User"
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Link",
+   "label": "Role",
+   "options": "Role",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.approver_type==Role",
+   "mandatory_depends_on": "eval:doc.approver_type==Role"
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Approval",
+   "options": "Any\nAll\nMinimum",
+   "default": "Any",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Any: the first approval is enough. All: everyone must approve. Minimum: at least the number below."
+  },
+  {
+   "fieldname": "min_approvals",
+   "fieldtype": "Int",
+   "label": "Min Approvals",
+   "default": "1",
+   "depends_on": "eval:doc.mode==Minimum"
+  },
+  {
+   "fieldname": "due_days",
+   "fieldtype": "Int",
+   "label": "Days to Decide",
+   "default": "3"
+  },
+  {
+   "fieldname": "escalate_to",
+   "fieldtype": "Link",
+   "label": "Escalate Overdue to",
+   "options": "User"
+  },
+  {
+   "fieldname": "require_password",
+   "fieldtype": "Check",
+   "label": "Ask for Password"
+  },
+  {
+   "fieldname": "signature_meaning",
+   "fieldtype": "Select",
+   "label": "Meaning of Signature",
+   "options": "Approved\nReviewed\nAuthored\nVerified",
+   "default": "Approved"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Approvals",
+ "name": "DMS Approval Route Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -88,6 +88,24 @@ frappe.ui.form.on("DMS Document", {
 				}, __("Life Cycle"));
 			}
 		}
+		if (live && doc.latest_version && !doc.checked_out_by) {
+			Promise.all([
+				frappe.db.get_value("DMS Document Type", doc.document_type, "requires_approval"),
+				frappe.db.get_value("DMS Document Version", doc.latest_version, "status"),
+			]).then(([type, version]) => {
+				const draft = ["Draft", "Rejected"].includes((version.message || {}).status);
+				if (!draft) return;
+				if ((type.message || {}).requires_approval) {
+					frm.add_custom_button(__("Submit for Approval"), () => docu_flow.submit_for_approval(frm)).addClass("btn-primary");
+				} else {
+					frm.add_custom_button(__("Publish"), () =>
+						frappe.confirm(__("Publish version {0}?", [doc.current_version]), () =>
+							docu_flow.call("publish_now", { document: doc.name }).then(() => frm.reload_doc())
+						)
+					).addClass("btn-primary");
+				}
+			});
+		}
 		frm.add_custom_button(__("Library"), () => frappe.set_route("docuflow-library", { folder: doc.folder }));
 		frm.trigger("render_history");
 	},

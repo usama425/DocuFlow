@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 14:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "step_no",
+  "step_name",
+  "approvers",
+  "status",
+  "due_on",
+  "mode",
+  "min_approvals",
+  "started_on",
+  "completed_on",
+  "escalate_to",
+  "escalated",
+  "require_password",
+  "signature_meaning",
+  "last_reminder_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_no",
+   "fieldtype": "Int",
+   "label": "Step",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "step_name",
+   "fieldtype": "Data",
+   "label": "Step Name",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "approvers",
+   "fieldtype": "Small Text",
+   "label": "Approvers",
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "One user per line."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Waiting\nActive\nApproved\nRejected\nChanges Requested\nSkipped",
+   "default": "Waiting",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "due_on",
+   "fieldtype": "Date",
+   "label": "Due On",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "Any\nAll\nMinimum",
+   "default": "Any"
+  },
+  {
+   "fieldname": "min_approvals",
+   "fieldtype": "Int",
+   "label": "Min Approvals"
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Completed On"
+  },
+  {
+   "fieldname": "escalate_to",
+   "fieldtype": "Link",
+   "label": "Escalate To",
+   "options": "User"
+  },
+  {
+   "fieldname": "escalated",
+   "fieldtype": "Check",
+   "label": "Escalated"
+  },
+  {
+   "fieldname": "require_password",
+   "fieldtype": "Check",
+   "label": "Require Password"
+  },
+  {
+   "fieldname": "signature_meaning",
+   "fieldtype": "Data",
+   "label": "Signature Meaning"
+  },
+  {
+   "fieldname": "last_reminder_on",
+   "fieldtype": "Date",
+   "label": "Last Reminder On"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Approvals",
+ "name": "DMS Approval Request Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
