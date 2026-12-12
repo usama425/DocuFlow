@@ -1,0 +1,76 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="df-web">
+	<div class="df-card">
+		{% if reason %}
+		<h1>{{ _("Link not available") }}</h1>
+		<p class="lead">{{ reason }}</p>
+		<p class="df-muted">{{ _("Ask the person who sent it for a new link.") }}</p>
+		{% else %}
+		<span class="df-badge">{{ share.document_type }}</span>
+		<h1 style="margin-top: 10px;">{{ share.title|e }}</h1>
+		<p class="df-muted">{{ share.number }} · {{ _("Version {0}").format(share.version) }} · {{ _("shared by {0}").format(share.sender|e) }}</p>
+		{% if share.message %}<blockquote>{{ share.message|e }}</blockquote>{% else %}{{ "" }}{% endif %}
+		<table class="table" style="max-width: 520px;">
+			<tr><td class="df-muted">{{ _("File") }}</td><td>{{ share.file_name|e }}</td></tr>
+			<tr><td class="df-muted">{{ _("Size") }}</td><td>{{ frappe.utils.flt((share.file_size or 0) / 1024, 1) }} KB</td></tr>
+			<tr><td class="df-muted">{{ _("Available until") }}</td><td>{{ frappe.utils.formatdate(share.expires_on) }}</td></tr>
+			{% if share.downloads_left is not none %}<tr><td class="df-muted">{{ _("Downloads left") }}</td><td>{{ share.downloads_left }}</td></tr>{% else %}{{ "" }}{% endif %}
+		</table>
+		<form class="df-share-form" style="max-width: 360px;">
+			{% if share.needs_password %}
+			<div class="form-group">
+				<label>{{ _("Password") }}</label>
+				<input class="form-control" type="password" name="password" autocomplete="off" required>
+			</div>
+			{% else %}{{ "" }}{% endif %}
+			<p class="df-share-error text-danger" style="display: none;"></p>
+			<button class="btn btn-primary" type="submit">{{ _("Download") }}</button>
+		</form>
+		{% if share.watermark %}<p class="df-muted" style="margin-top: 12px; font-size: 12px;">{{ _("The PDF carries a watermark with your email address and today's date.") }}</p>{% else %}{{ "" }}{% endif %}
+		<script>
+		frappe.ready(function () {
+			const token = {{ token | tojson }};
+			const form = document.querySelector(".df-share-form");
+			const error = form.querySelector(".df-share-error");
+			form.addEventListener("submit", (e) => {
+				e.preventDefault();
+				const password = form.password ? form.password.value : "";
+				frappe.call({
+					method: "docu_flow.api.check_share",
+					type: "POST",
+					args: { token, password },
+					callback: (r) => {
+						if (!r.message.ok) {
+							error.textContent = r.message.message;
+							error.style.display = "";
+							return;
+						}
+						error.style.display = "none";
+						const post = document.createElement("form");
+						post.method = "POST";
+						post.action = "/api/method/docu_flow.api.shared_download";
+						const fields = { token, password, csrf_token: frappe.csrf_token || "" };
+						Object.keys(fields).forEach((k) => {
+							const input = document.createElement("input");
+							input.type = "hidden";
+							input.name = k;
+							input.value = fields[k];
+							post.appendChild(input);
+						});
+						document.body.appendChild(post);
+						post.submit();
+						post.remove();
+					},
+				});
+			});
+		});
+		</script>
+		{% endif %}
+	</div>
+	<p class="df-muted" style="text-align: center; font-size: 12px;">{{ brand }}</p>
+</div>
+{% endblock %}
