@@ -54,6 +54,7 @@ def after_install():
 	create_roles()
 	create_masters()
 	setup_settings()
+	sync_custom_fields()
 	frappe.db.commit()
 	print(_("DocuFlow installed. Open the DocuFlow workspace to get started."))
 

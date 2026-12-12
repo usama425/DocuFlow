@@ -38,6 +38,13 @@ frappe.ui.form.on("DMS Document", {
 				, __("Versions"));
 			}
 			frm.add_custom_button(__("Share Link"), () => docu_flow.share_dialog(frm), __("Share"));
+			if (doc.file_type === "pdf") {
+				frm.add_custom_button(__("Send for Signature"), () =>
+					docu_flow
+						.call("new_signature_request", { document: doc.name })
+						.then((name) => frappe.set_route("Form", "DMS Signature Request", name))
+				, __("Share"));
+			}
 			frm.add_custom_button(__("Shared Links"), () =>
 				frappe.set_route("List", "DMS Share Link", { document: doc.name })
 			, __("Share"));
