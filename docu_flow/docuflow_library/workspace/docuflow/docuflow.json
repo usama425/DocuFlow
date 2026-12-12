@@ -1,0 +1,391 @@
+{
+ "charts": [
+  {
+   "chart_name": "DMS Documents by Status",
+   "label": "Documents by Status"
+  },
+  {
+   "chart_name": "DMS Documents by Type",
+   "label": "Documents by Type"
+  },
+  {
+   "chart_name": "DMS Approvals Requested",
+   "label": "Approvals Requested"
+  },
+  {
+   "chart_name": "DMS Envelopes Completed",
+   "label": "Envelopes Completed"
+  }
+ ],
+ "content": "[{\"id\": \"dfw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Documents Today</b></span>\", \"col\": 12}}, {\"id\": \"dfw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DMS Published Documents\", \"col\": 4}}, {\"id\": \"dfw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DMS Documents in Review\", \"col\": 4}}, {\"id\": \"dfw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DMS Reviews Overdue\", \"col\": 4}}, {\"id\": \"dfw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DMS Pending Read Confirmations\", \"col\": 4}}, {\"id\": \"dfw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DMS Pending Approvals\", \"col\": 4}}, {\"id\": \"dfw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"DMS Envelopes Out for Signature\", \"col\": 4}}, {\"id\": \"dfw0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"dfw0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library\", \"col\": 3}}, {\"id\": \"dfw0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Inbox\", \"col\": 3}}, {\"id\": \"dfw0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Documents\", \"col\": 3}}, {\"id\": \"dfw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Signature Requests\", \"col\": 3}}, {\"id\": \"dfw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Folders\", \"col\": 3}}, {\"id\": \"dfw0000013\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"dfw0000014\", \"type\": \"chart\", \"data\": {\"chart_name\": \"DMS Documents by Status\", \"col\": 6}}, {\"id\": \"dfw0000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"DMS Documents by Type\", \"col\": 6}}, {\"id\": \"dfw0000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"DMS Approvals Requested\", \"col\": 6}}, {\"id\": \"dfw0000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"DMS Envelopes Completed\", \"col\": 6}}, {\"id\": \"dfw0000018\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"dfw0000019\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports and Masters</b></span>\", \"col\": 12}}, {\"id\": \"dfw0000020\", \"type\": \"card\", \"data\": {\"card_name\": \"Library\", \"col\": 4}}, {\"id\": \"dfw0000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Approvals\", \"col\": 4}}, {\"id\": \"dfw0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Signatures\", \"col\": 4}}, {\"id\": \"dfw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"dfw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-12 14:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "file",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "DocuFlow",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Document",
+   "link_count": 0,
+   "link_to": "DMS Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Document Version",
+   "link_count": 0,
+   "link_to": "DMS Document Version",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Folder",
+   "link_count": 0,
+   "link_to": "DMS Folder",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Share Link",
+   "link_count": 0,
+   "link_to": "DMS Share Link",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Acknowledgement",
+   "link_count": 0,
+   "link_to": "DMS Acknowledgement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Access Log",
+   "link_count": 0,
+   "link_to": "DMS Access Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Approvals",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Approval Request",
+   "link_count": 0,
+   "link_to": "DMS Approval Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Approval Route",
+   "link_count": 0,
+   "link_to": "DMS Approval Route",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delegation",
+   "link_count": 0,
+   "link_to": "DMS Delegation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signatures",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signature Request",
+   "link_count": 0,
+   "link_to": "DMS Signature Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signature Event",
+   "link_count": 0,
+   "link_to": "DMS Signature Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Saved Signature",
+   "link_count": 0,
+   "link_to": "DMS Saved Signature",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "DocuFlow Settings",
+   "link_count": 0,
+   "link_to": "DocuFlow Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Document Type",
+   "link_count": 0,
+   "link_to": "DMS Document Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retention Policy",
+   "link_count": 0,
+   "link_to": "DMS Retention Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Document Register",
+   "link_count": 0,
+   "link_to": "DMS Document Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Review Schedule",
+   "link_count": 0,
+   "link_to": "DMS Review Schedule",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Acknowledgement Status",
+   "link_count": 0,
+   "link_to": "DMS Acknowledgement Status",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Retention Schedule",
+   "link_count": 0,
+   "link_to": "DMS Retention Schedule",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Access Activity",
+   "link_count": 0,
+   "link_to": "DMS Access Activity",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Approval Turnaround",
+   "link_count": 0,
+   "link_to": "DMS Approval Turnaround",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Signature Turnaround",
+   "link_count": 0,
+   "link_to": "DMS Signature Turnaround",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Library",
+ "name": "DocuFlow",
+ "number_cards": [
+  {
+   "label": "Published Documents",
+   "number_card_name": "DMS Published Documents"
+  },
+  {
+   "label": "Documents in Review",
+   "number_card_name": "DMS Documents in Review"
+  },
+  {
+   "label": "Reviews Overdue",
+   "number_card_name": "DMS Reviews Overdue"
+  },
+  {
+   "label": "Pending Read Confirmations",
+   "number_card_name": "DMS Pending Read Confirmations"
+  },
+  {
+   "label": "Pending Approvals",
+   "number_card_name": "DMS Pending Approvals"
+  },
+  {
+   "label": "Envelopes Out for Signature",
+   "number_card_name": "DMS Envelopes Out for Signature"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "DocuFlow Manager"
+  },
+  {
+   "role": "DocuFlow User"
+  },
+  {
+   "role": "DocuFlow Auditor"
+  }
+ ],
+ "sequence_id": 24.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Library",
+   "link_to": "docuflow-library",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "My Inbox",
+   "link_to": "docuflow-inbox",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Documents",
+   "link_to": "DMS Document",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Signature Requests",
+   "link_to": "DMS Signature Request",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "Tree",
+   "label": "Folders",
+   "link_to": "DMS Folder",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "DocuFlow"
+}
