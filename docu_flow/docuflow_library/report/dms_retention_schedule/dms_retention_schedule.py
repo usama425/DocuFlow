@@ -8,7 +8,7 @@ from docu_flow.utils.settings import today
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
-	where, params = ["d.status in ('Obsolete', 'Archived', 'Published')"], {}
+	where, params = ["(d.status in ('Obsolete', 'Archived') or d.legal_hold = 1)"], {}
 	if filters.document_type:
 		where.append("d.document_type = %(document_type)s")
 		params["document_type"] = filters.document_type
