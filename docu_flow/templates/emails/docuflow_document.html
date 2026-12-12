@@ -1,0 +1,16 @@
+{% extends "templates/emails/docuflow_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ heading }}</h2>
+<p>{{ intro }}</p>
+{% if note %}
+<blockquote style="margin: 14px 0; padding: 10px 14px; background: #f5f6ff; border-left: 3px solid #a5b4fc; color: #374151;">{{ note }}</blockquote>
+{% endif %}
+{% if doc is defined and doc %}
+<table style="width: 100%; font-size: 13px; border-collapse: collapse; margin: 12px 0;">
+	<tr><td style="color: #6b7280; padding: 4px 0; width: 120px;">{{ _("Document") }}</td><td style="padding: 4px 0;"><b>{{ doc.name }}</b> {{ doc.title }}</td></tr>
+	<tr><td style="color: #6b7280; padding: 4px 0;">{{ _("Type") }}</td><td style="padding: 4px 0;">{{ doc.document_type }}</td></tr>
+	<tr><td style="color: #6b7280; padding: 4px 0;">{{ _("Version") }}</td><td style="padding: 4px 0;">{{ doc.current_version or "—" }}</td></tr>
+</table>
+{% endif %}
+{% include "templates/emails/docuflow_button.html" %}
+{% endblock %}
