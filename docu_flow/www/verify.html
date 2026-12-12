@@ -1,0 +1,80 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="df-web">
+	<div class="df-card">
+		<h1>{{ _("Verify a signed document") }}</h1>
+		<p class="df-muted">{{ _("Enter the verification code from the certificate page. To check a copy, also choose the PDF: it is fingerprinted in your browser and never uploaded.") }}</p>
+		<form class="df-verify-form" style="max-width: 480px;">
+			<div class="form-group">
+				<label>{{ _("Verification code") }}</label>
+				<input class="form-control df-vcode" name="code" value="{{ code|e }}" placeholder="DF-XXXX-XXXX-XXXX" required>
+			</div>
+			<div class="form-group">
+				<label>{{ _("PDF to check (optional)") }}</label>
+				<input class="form-control df-vfile" type="file" accept="application/pdf">
+			</div>
+			<button class="btn btn-primary" type="submit">{{ _("Verify") }}</button>
+		</form>
+	</div>
+	<div class="df-card df-vresult" style="display: none;"></div>
+	<p class="df-muted" style="text-align: center; font-size: 12px;">{{ brand }}</p>
+</div>
+<script>
+frappe.ready(function () {
+	const form = document.querySelector(".df-verify-form");
+	const out = document.querySelector(".df-vresult");
+	const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
+	const T = {
+		notFound: {{ _("Not found") | tojson }},
+		signed: {{ _("This file is the authentic signed copy.") | tojson }},
+		original: {{ _("This file is the original document as it was sent, before signing.") | tojson }},
+		none: {{ _("This file does not match: it is not the signed copy for this code, or it was changed.") | tojson }},
+		chainOk: {{ _("Audit trail intact") | tojson }},
+		chainBad: {{ _("Audit trail damaged") | tojson }},
+		completed: {{ _("Completed") | tojson }},
+		pages: {{ _("Pages") | tojson }},
+		signers: {{ _("Signers") | tojson }},
+	};
+	const hash = async (file) => {
+		const buffer = await file.arrayBuffer();
+		const digest = await crypto.subtle.digest("SHA-256", buffer);
+		return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+	};
+	form.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const file = form.querySelector(".df-vfile").files[0];
+		const sha256 = file ? await hash(file) : null;
+		frappe.call({
+			method: "docu_flow.api.verify_document",
+			args: { code: form.code.value, sha256 },
+			callback: (r) => {
+				const d = r.message;
+				out.style.display = "";
+				if (!d.found) {
+					out.innerHTML = `<h2>${esc(T.notFound)}</h2><p>${esc(d.message)}</p>`;
+					return;
+				}
+				const match = d.match
+					? `<p><span class="df-badge ${d.match === "signed" ? "ok" : d.match === "original" ? "" : "bad"}">${esc(T[d.match])}</span></p>`
+					: "";
+				const signers = d.signers
+					.map((s) => `<tr><td>${esc(s.name)}</td><td class="df-muted">${esc(s.email)}</td><td>${esc(s.status)}</td><td class="df-muted">${esc(s.signed_at || "")}</td></tr>`)
+					.join("");
+				out.innerHTML = `
+					<h2>${esc(d.title)}</h2>
+					<p><span class="df-badge ${d.status === "Completed" ? "ok" : ""}">${esc(d.status)}</span>
+						<span class="df-badge ${d.chain_ok ? "ok" : "bad"}">${esc(d.chain_ok ? T.chainOk : T.chainBad)}</span></p>
+					${match}
+					<p class="df-muted">${esc(T.completed)}: ${esc(d.completed_on || "—")} · ${esc(T.pages)}: ${esc(d.pages || "—")}</p>
+					<h4>${esc(T.signers)}</h4>
+					<table class="table">${signers}</table>`;
+			},
+		});
+	});
+	if (form.code.value) form.requestSubmit();
+});
+</script>
+{% endblock %}
