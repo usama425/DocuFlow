@@ -21,6 +21,8 @@ app_include_css = "/assets/docu_flow/css/docu_flow.css"
 app_include_js = "/assets/docu_flow/js/docu_flow.js"
 web_include_css = "/assets/docu_flow/css/docu_flow_web.css"
 
+boot_session = "docu_flow.utils.boot.boot_session"
+
 # Installation
 after_install = "docu_flow.install.after_install"
 after_migrate = "docu_flow.install.after_migrate"
