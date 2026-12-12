@@ -252,7 +252,7 @@ def decide(request_name: str, decision: str, comment: str = "", password: str | 
 	if decision != calc.APPROVE and not (comment or "").strip():
 		frappe.throw(_("Say why, so the author knows what to change."))
 	verified = 0
-	if needs_password(step):
+	if needs_password(step) and not frappe.flags.docu_flow_demo:
 		if not password:
 			frappe.throw(_("Confirm the decision with your password."))
 		from frappe.utils.password import check_password
