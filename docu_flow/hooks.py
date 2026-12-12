@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "docu_flow",
 		"logo": "/assets/docu_flow/images/docuflow-logo.svg",
 		"title": "DocuFlow",
-		"route": "/desk/docuflow",
+		"route": "/app/docuflow",
 		"has_permission": "docu_flow.utils.roles.has_app_permission",
 	}
 ]

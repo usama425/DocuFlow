@@ -1,7 +1,7 @@
 frappe.provide("docu_flow");
 
-// where the desk lives: /desk from Frappe v16, /app before
-docu_flow.desk = "/desk";
+// where the desk lives: /app before Frappe v16
+docu_flow.desk = "/app";
 
 docu_flow.COLORS = {
 	Draft: "gray",
