@@ -2,6 +2,7 @@
 
 import frappe
 from frappe import _
+from frappe.utils import cint
 
 from docu_flow.utils.roles import MANAGER, ROLES, USER
 from docu_flow.utils.settings import SETTINGS, clear_cache
@@ -172,6 +173,11 @@ def create_masters():
 
 def setup_settings():
 	settings = frappe.get_doc(SETTINGS)
+	if not settings.brand_name:
+		for df in settings.meta.fields:
+			if df.default and df.fieldtype not in ("Table", "Section Break", "Column Break", "Tab Break"):
+				value = cint(df.default) if df.fieldtype in ("Int", "Check") else df.default
+				settings.set(df.fieldname, value)
 	settings.root_folder = settings.root_folder or root_folder()
 	settings.flags.ignore_permissions = True
 	settings.flags.ignore_mandatory = True

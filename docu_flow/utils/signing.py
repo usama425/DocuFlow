@@ -18,7 +18,15 @@ from frappe.utils import add_days, cint, get_url, getdate
 from docu_flow.utils import access
 from docu_flow.utils import calculations as calc
 from docu_flow.utils.files import read_file, require_signable_pdf, save_file
-from docu_flow.utils.settings import get_settings, now, request_ip, setting_int, today, user_agent
+from docu_flow.utils.settings import (
+	get_settings,
+	keep_writes,
+	now,
+	request_ip,
+	setting_int,
+	today,
+	user_agent,
+)
 
 REQ = "DMS Signature Request"
 OPEN = ("Sent", "Partially Signed")
@@ -176,6 +184,8 @@ def send(name: str):
 		frappe.throw(_("This request was already sent."))
 	if not request.source_file:
 		frappe.throw(_("Attach the PDF to sign."))
+	if not any(calc.is_signing(s.as_dict()) for s in request.signers):
+		frappe.throw(_("Add at least one signer."))
 	content = read_file(request.source_file)
 	request.page_count = require_signable_pdf(content)
 	request.source_hash = calc.sha256_hex(content)
@@ -307,6 +317,7 @@ def needs_code(request, signer) -> bool:
 def record_view(request, signer):
 	if signer.viewed_at:
 		return
+	keep_writes()
 	_lock(request.name)
 	request.reload()
 	signer = next(s for s in request.signers if s.name == signer.name)
@@ -502,6 +513,7 @@ def _remind(request) -> list[str]:
 def expire(request):
 	if request.status not in OPEN:
 		return
+	keep_writes()
 	request.status = "Expired"
 	for signer in request.signers:
 		signer.token_hash = None
