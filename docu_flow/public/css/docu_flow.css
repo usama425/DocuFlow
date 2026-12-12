@@ -13,3 +13,14 @@
 a.df-kpi:hover { border-color: var(--primary); }
 .df-kpi-value { font-size: 20px; font-weight: 700; }
 .df-kpi-label { font-size: 12px; color: var(--text-muted); }
+.df-folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+.df-folder { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-color); text-decoration: none !important; cursor: pointer; }
+.df-folder:hover { border-color: var(--primary); }
+.df-folder-link { cursor: pointer; }
+.df-result { padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+.df-snippet { color: var(--text-muted); font-size: 12.5px; margin-top: 4px; }
+.df-inbox-section { margin-bottom: 18px; }
+.df-inbox-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+.df-inbox-item:last-child { border-bottom: none; }
+.df-inbox-actions { white-space: nowrap; }
+.df-inbox-actions .btn { margin-left: 4px; }

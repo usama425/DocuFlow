@@ -246,3 +246,5 @@ $(document).on("form-refresh", (e, frm) => {
 		__("DocuFlow")
 	);
 });
+
+docu_flow.FOLDER_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2h8.8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11z" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.3"/></svg>`;

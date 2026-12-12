@@ -1,0 +1,33 @@
+{
+ "content": null,
+ "creation": "2026-12-12 14:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "inbox",
+ "idx": 0,
+ "modified": "2026-12-12 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "DocuFlow Library",
+ "name": "docuflow-inbox",
+ "owner": "Administrator",
+ "page_name": "docuflow-inbox",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "DocuFlow Manager"
+  },
+  {
+   "role": "DocuFlow User"
+  },
+  {
+   "role": "DocuFlow Auditor"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "DocuFlow Inbox"
+}
