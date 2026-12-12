@@ -1,0 +1,13 @@
+{% extends "templates/emails/docuflow_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Everyone has signed") }}</h2>
+<p>{{ _("{0} is complete. The signed PDF, with its certificate of completion, is attached.").format(title) }}</p>
+<table style="width: 100%; font-size: 13px; border-collapse: collapse; margin: 12px 0;">
+	{% for s in signers %}
+	<tr><td style="padding: 4px 0;">{{ s.signer_name }}</td><td style="padding: 4px 0; color: #6b7280; text-align: right;">{{ s.signed_at or "" }}</td></tr>
+	{% endfor %}
+</table>
+<p style="font-size: 13px;">{{ _("Verification code") }}: <b>{{ code }}</b></p>
+{% set url = verify_url %}{% set button = _("Verify a copy") %}
+{% include "templates/emails/docuflow_button.html" %}
+{% endblock %}

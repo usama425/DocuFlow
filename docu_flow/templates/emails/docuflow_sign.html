@@ -1,0 +1,15 @@
+{% extends "templates/emails/docuflow_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ heading }}</h2>
+<p>{{ _("Hello {0},").format(signer) }}</p>
+<p>{% if role == "CC" %}{{ _("{0} sent you a copy of this document.").format(sender) }}{% else %}{{ _("{0} asks you to review and sign this document electronically.").format(sender) }}{% endif %}</p>
+{% if message %}
+<blockquote style="margin: 14px 0; padding: 10px 14px; background: #f5f6ff; border-left: 3px solid #a5b4fc;">{{ message }}</blockquote>
+{% endif %}
+{% set button = _("Review and sign") %}
+{% include "templates/emails/docuflow_button.html" %}
+<p style="font-size: 12px; color: #6b7280;">
+	{% if expires_on %}{{ _("The link works until {0}.").format(expires_on) }}{% else %}{{ "" }}{% endif %}
+	{{ _("Do not forward this email: the link lets anyone who has it sign as you.") }}
+</p>
+{% endblock %}

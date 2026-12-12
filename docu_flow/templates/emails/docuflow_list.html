@@ -1,0 +1,13 @@
+{% extends "templates/emails/docuflow_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ heading }}</h2>
+<p>{{ intro }}</p>
+<table style="width: 100%; font-size: 13px; border-collapse: collapse;">
+	{% for item in items %}
+	<tr>
+		<td style="padding: 6px 0; border-bottom: 1px solid #e5e7eb;"><a href="{{ item.url }}" style="color: #4338ca;">{{ item.label }}</a></td>
+		<td style="padding: 6px 0; border-bottom: 1px solid #e5e7eb; text-align: right; color: #6b7280;">{{ item.note }}</td>
+	</tr>
+	{% endfor %}
+</table>
+{% endblock %}

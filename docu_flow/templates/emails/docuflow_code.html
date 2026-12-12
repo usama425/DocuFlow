@@ -1,0 +1,7 @@
+{% extends "templates/emails/docuflow_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Your signing code") }}</h2>
+<p>{{ _("Hello {0}, type this code on the signing page for {1}:").format(signer, title) }}</p>
+<p style="font-size: 30px; font-weight: 700; letter-spacing: 6px; margin: 18px 0; color: #111827;">{{ code }}</p>
+<p style="font-size: 12px; color: #6b7280;">{{ _("It is valid for {0} minutes. If you did not open a signing link, ignore this email.").format(minutes) }}</p>
+{% endblock %}
