@@ -60,4 +60,5 @@ doc_events = {
 
 website_route_rules = [
 	{"from_route": "/shared/<token>", "to_route": "shared"},
+	{"from_route": "/sign/<token>", "to_route": "sign"},
 ]
