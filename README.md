@@ -306,7 +306,7 @@ docu_flow/
 
 ## Technical highlights
 
-- **A PDF writer of its own**: about 400 lines of pure Python write the overlays and the certificate, with correct cross-reference tables, standard-font metrics for wrapping, vector signatures, rotated pages and a transparent watermark. It is tested without pypdf and checked against pypdf 7 and PyPDF2 2.1.
+- **A PDF writer of its own**: about 500 lines of pure Python write the overlays and the certificate, with correct cross-reference tables, standard-font metrics for wrapping, vector signatures, rotated pages and a transparent watermark. It is tested without pypdf and checked against pypdf 7 and PyPDF2 2.1.
 - **Secrets stored only as hashes**: signing links, share links and one-time codes. The codes are keyed with the site's encryption key, so even 6-digit codes can't be brute-forced from a copy of the database.
 - **Tamper-evident audit**: a SHA-256 hash chain over every signing event, checked on the form, on the certificate and on the public verification page.
 - **Fingerprinting in the browser**: the verification page hashes the PDF with Web Crypto and never uploads it.
