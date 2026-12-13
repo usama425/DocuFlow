@@ -492,9 +492,10 @@ def sniff(content: bytes) -> str:
 			return kind
 	try:
 		content[:2048].decode("utf-8")
-		return "text"
 	except (UnicodeDecodeError, AttributeError):
 		return "binary"
+	else:
+		return "text"
 
 
 def content_matches_extension(file_name: str, content: bytes) -> bool:
