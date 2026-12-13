@@ -11,11 +11,12 @@ def _run(job, *args):
 		result = job(*args)
 		if not frappe.flags.in_test:
 			frappe.db.commit()
-		return result
 	except Exception:
 		frappe.db.rollback()
 		frappe.log_error(title=f"DocuFlow daily job failed: {job.__module__}.{job.__name__}")
 		return None
+	else:
+		return result
 
 
 def daily():
