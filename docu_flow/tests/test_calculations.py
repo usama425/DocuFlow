@@ -444,7 +444,7 @@ class TestTextExtraction(unittest.TestCase):
 		)
 		self.assertEqual(text, "Name Qty\n42")
 		a = "http://schemas.openxmlformats.org/drawingml/2006/main"
-		slide = '<p:sld xmlns:p="p" xmlns:a="{0}"><a:t>Title</a:t><a:t>Body</a:t></p:sld>'.format(a)
+		slide = f'<p:sld xmlns:p="p" xmlns:a="{a}"><a:t>Title</a:t><a:t>Body</a:t></p:sld>'
 		self.assertEqual(
 			textract.extract_text("a.pptx", self.zip_of({"ppt/slides/slide2.xml": slide})), "Title Body"
 		)
