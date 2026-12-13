@@ -21,10 +21,11 @@ def _send(recipients, subject: str, template: str, args: dict, **kwargs) -> bool
 			now=bool(frappe.flags.in_test),
 			**kwargs,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title=f"DocuFlow email failed: {template}")
 		return False
+	else:
+		return True
 
 
 def _email_of(user: str) -> str:
