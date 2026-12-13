@@ -343,7 +343,7 @@ def _objects_ok(pdf: bytes) -> bool:
 
 def _streams(pdf: bytes) -> bytes:
 	out = b""
-	for match in re.finditer(rb"stream\n(.*?)\nendstream", pdf, re.S):
+	for match in re.finditer(rb"stream\n(.*?)\nendstream", pdf, re.DOTALL):
 		out += zlib.decompress(match.group(1))
 	return out
 
