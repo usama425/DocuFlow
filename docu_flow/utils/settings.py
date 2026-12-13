@@ -31,11 +31,13 @@ def desk_url(path: str = "", full: bool = False) -> str:
 
 
 def form_url(doctype: str, name: str, full: bool = False) -> str:
-	return desk_url("{0}/{1}".format(doctype.lower().replace(" ", "-"), name), full=full)
+	return desk_url("{}/{}".format(doctype.lower().replace(" ", "-"), name), full=full)
 
 
 def settings_link() -> str:
-	return '<a href="{0}">{1}</a>'.format(desk_url("docuflow-settings"), _("DocuFlow Settings"))
+	url = desk_url("docuflow-settings")
+	label = _("DocuFlow Settings")
+	return f'<a href="{url}">{label}</a>'
 
 
 def erpnext_installed() -> bool:
