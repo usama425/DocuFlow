@@ -63,8 +63,10 @@ def xlsx_text(content: bytes) -> str:
 	with zipfile.ZipFile(io.BytesIO(content)) as archive:
 		shared = []
 		if "xl/sharedStrings.xml" in archive.namelist():
-			for item in _xml(archive, "xl/sharedStrings.xml").iter(S + "si"):
-				shared.append("".join(node.text or "" for node in item.iter(S + "t")))
+			shared = [
+				"".join(node.text or "" for node in item.iter(S + "t"))
+				for item in _xml(archive, "xl/sharedStrings.xml").iter(S + "si")
+			]
 		out = []
 		for name in sorted(n for n in archive.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml$", n)):
 			for row in _xml(archive, name).iter(S + "row"):
@@ -110,10 +112,7 @@ def pdf_text(content: bytes, max_pages: int = 200) -> str:
 	reader = PdfReader(io.BytesIO(content))
 	if reader.is_encrypted:
 		return ""
-	out = []
-	for page in reader.pages[:max_pages]:
-		out.append(page.extract_text() or "")
-	return "\n".join(out)
+	return "\n".join(page.extract_text() or "" for page in reader.pages[:max_pages])
 
 
 EXTRACTORS = {
